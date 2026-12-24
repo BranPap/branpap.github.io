@@ -19,6 +19,7 @@
   --magenta: #d9006c;
   --blue: #0b5cff;
   --neon: var(--violet); /* the page's glow colour; the .c- classes change it */
+  --glow: 30%; /* how strong the glow is, everywhere */
   --sign: "Rounded M+", ui-rounded, system-ui, sans-serif;
   --text: "Alegreya", ui-serif, Georgia, serif;
 }
@@ -51,8 +52,8 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { top: 0.5rem; }
 
 /* ---------- The glow: page headlines and neon shapes only ---------- */
-h1 { color: var(--neon); text-shadow: 0 0 0.08em color-mix(in srgb, var(--neon) 35%, transparent), 0 0 0.35em color-mix(in srgb, var(--neon) 45%, transparent), 0 0 0.9em color-mix(in srgb, var(--neon) 35%, transparent); }
-.tube { overflow: visible; fill: none; stroke: var(--neon); stroke-width: 2.5; stroke-linejoin: round; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--neon) 60%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--neon) 60%, transparent)); }
+h1 { color: var(--neon); text-shadow: 0 0 0.12em color-mix(in srgb, var(--neon) var(--glow), transparent), 0 0 0.5em color-mix(in srgb, var(--neon) var(--glow), transparent); }
+.tube { overflow: visible; fill: none; stroke: var(--neon); stroke-width: 2.5; stroke-linejoin: round; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--neon) var(--glow), transparent)) drop-shadow(0 0 9px color-mix(in srgb, var(--neon) calc(var(--glow) * 1.5), transparent)); }
 .tube * { vector-effect: non-scaling-stroke; }
 /* The headline's glow comes up once, like a sign being switched on. The words are always readable. */
 @keyframes switch-on { from { text-shadow: 0 0 0 transparent; } }
@@ -157,7 +158,7 @@ h1 { color: var(--neon); text-shadow: 0 0 0.08em color-mix(in srgb, var(--neon) 
 /* ---------- Footer ---------- */
 .foot { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; }
 .foot .wrap { border-top: 1px solid var(--rule); padding-top: clamp(2.5rem, 6vw, 4.5rem); }
-.button { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.25rem; padding-inline: 1.5rem; border: 2px solid var(--violet); color: var(--violet); font: 500 1.05rem var(--sign); text-decoration: none; box-shadow: 0 0 14px color-mix(in srgb, var(--violet) 40%, transparent); }
+.button { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.25rem; padding-inline: 1.5rem; border: 2px solid var(--violet); color: var(--violet); font: 500 1.05rem var(--sign); text-decoration: none; box-shadow: 0 0 10px color-mix(in srgb, var(--violet) var(--glow), transparent); }
 .button:hover { background: var(--violet); color: #fff; }
 .foot .links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 2.5rem; }
 .foot .links a { display: inline-flex; align-items: center; min-height: 44px; }
